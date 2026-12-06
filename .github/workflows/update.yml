@@ -53,17 +53,14 @@ jobs:
           nix_path: nixpkgs=channel:nixos-unstable
 
       - name: Update flake inputs
-        id: update
         run: |
           nix flake update
 
       - name: Update linux-surface patches
-        id: update
         run: |
           python ./update-linux-surface.py ci
 
       - name: Update kernels
-        id: update
         run: |
           bash ./update-kernels.sh
 
