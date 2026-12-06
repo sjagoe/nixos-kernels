@@ -56,7 +56,7 @@ This project provides the following kernels:
 |-------------|---------|------|--------------|
 | Linux LTS v6.18.66 | `6.18.66` | `aarch64-linux` | `linux_6_18` |
 | Linux stable v7.3.7 | `7.3.7` | `aarch64-linux` | `linux_7_3` |
-| Linux v6.18.66 with surface-linux patches applied | `6.18.66` | `x86_64-linux` | `linux-surface_6_18` |
-| Linux v7.3.7 with surface-linux patches applied | `7.3.7` | `x86_64-linux` | `linux-surface_7_3` |
+| Linux v6.18.67 with surface-linux patches applied | `6.18.67` | `x86_64-linux` | `linux-surface_6_18` |
+| Linux v7.3.8 with surface-linux patches applied | `7.3.8` | `x86_64-linux` | `linux-surface_7_3` |
 | Linux LTS v6.18.66 | `6.18.66` | `x86_64-linux` | `linux_6_18` |
 | Linux stable v7.3.7 | `7.3.7` | `x86_64-linux` | `linux_7_3` |
