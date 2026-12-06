@@ -3,8 +3,8 @@
     "upstream-fetch-ref": "refs/heads/master",
     "owner": "linux-surface",
     "repo": "linux-surface",
-    "rev": "3c4b467134a90e07f8e444762bac0bf4be1d315e",
-    "hash": "sha256-/lM8uYB9sCIRGotPznIroLy3W8WlTPG23gLCu2E04kY="
+    "rev": "dca0d0b97a9f3bb107cefc7b0a495254a4535762",
+    "hash": "sha256-zSKubWuk62MV57ctVYOcD5xiZ7GtO/Zk+FqncAs5Txc="
   },
   "stable": {
     "upstream-fetch-ref": "refs/heads/rebase-7.3",
