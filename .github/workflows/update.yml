@@ -57,6 +57,8 @@ jobs:
           nix flake update
 
       - name: Update linux-surface patches
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           python ./update-linux-surface.py ci
 
