@@ -1,10 +1,10 @@
 {
   "lts": {
-    "upstream-fetch-ref": "refs/heads/master",
-    "owner": "linux-surface",
+    "upstream-fetch-ref": "refs/heads/rebase-6.18",
+    "owner": "sjagoe",
     "repo": "linux-surface",
-    "rev": "dca0d0b97a9f3bb107cefc7b0a495254a4535762",
-    "hash": "sha256-zSKubWuk62MV57ctVYOcD5xiZ7GtO/Zk+FqncAs5Txc="
+    "rev": "1e720de312173115f15efd560e735a006b5fdd35",
+    "hash": "sha256-HO+xg53x4ldHqllcC3seys5XkeH7Khp2b+CIhvWJN14="
   },
   "stable": {
     "upstream-fetch-ref": "refs/heads/rebase-7.3",
