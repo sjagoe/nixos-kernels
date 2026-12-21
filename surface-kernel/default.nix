@@ -9,9 +9,9 @@
 let
   linux-surface-source = builtins.fromJSON (builtins.readFile ./linux-surface.json);
 
-  source = if linux-surface-source.${release} == null then
-    linux-surface-source.base
-      else linux-surface-source.${release};
+  source = if (builtins.hasAttr release linux-surface-source) then
+    linux-surface-source.${release}
+      else linux-surface-source.base;
 
   # Fetch the latest linux-surface patches
   linux-surface = pkgs.fetchFromGitHub {
