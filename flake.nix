@@ -23,22 +23,23 @@
           systems);
 
       sortedReleases =  (lib.sort (a: b: (lib.versions.compareVersions a b) < 0) kernels-json.versions);
-      surfaceKernelReleases = {
-        # Assumes the lowest version is LTS and highest is stable
-        lts = lib.lists.head sortedReleases;
-        stable = lib.lists.last sortedReleases;
-      };
+
+      surfaceKernelReleases = [
+        { release = lib.lists.head sortedReleases; name = "lts"; }
+      ] ++ (map (release: { inherit release; name = "stable"; }) (lib.lists.tail sortedReleases));
+
       surfaceKernelVersions =
-        builtins.mapAttrs
-          (name: release:
+        map
+          (kernel:
             let
               version = builtins.elemAt
                 (builtins.filter
-                  (version: (builtins.match "^${lib.escapeRegex release}\.[[:digit:]]+" version) != null)
+                  (version: (builtins.match "^${lib.escapeRegex kernel.release}(\.[[:digit:]]+)?" version) != null)
                   (builtins.attrNames kernelHashes))
                 0;
             in
               {
+                inherit (kernel) name;
                 release = lib.versions.majorMinor version;
                 inherit version;
               })
@@ -50,7 +51,7 @@
         x86_64-linux = lib.listToAttrs
           (map (kernel:
             let
-              inherit (kernel.value) version release;
+              inherit (kernel) version release;
             in
             {
               name = nameSurfaceKernel version;
@@ -61,7 +62,7 @@
                 hash = kernelHashes.${version};
               };
           })
-          (lib.attrsToList surfaceKernelVersions));
+          surfaceKernelVersions);
       };
 
       packages = lib.attrsets.recursiveUpdate mainlinePackages surfacePackages;
