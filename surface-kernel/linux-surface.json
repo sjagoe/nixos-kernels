@@ -24,7 +24,7 @@
     "upstream-fetch-ref": "refs/heads/init-7.4",
     "owner": "sjagoe",
     "repo": "linux-surface",
-    "rev": "deb46be1145bb233ac1b39d950f956ea6f2735a5",
-    "hash": "sha256-BHZLkbUm7LpTqBeLKPCS8Nf6tEFoqzLVPqDgji/go+8="
+    "rev": "9a0aaa5603f4a99e21d6af19a544ef6b9e8be62f",
+    "hash": "sha256-mkrL/cLdlHckqBnqczwMokGipWzKLw9nDrccSMhZsr4="
   }
 }
