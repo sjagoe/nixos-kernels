@@ -39,7 +39,6 @@
                 0;
             in
               {
-                inherit (kernel) name;
                 release = lib.versions.majorMinor version;
                 inherit version;
               })
@@ -56,7 +55,6 @@
             {
               name = nameSurfaceKernel version;
               value = import ./surface-kernel {
-                inherit (kernel) name;
                 inherit version release lib;
                 pkgs = nixpkgs.legacyPackages.x86_64-linux;
                 hash = kernelHashes.${version};

@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import subprocess
+from functools import cache
 from pathlib import Path
 
 import requests
@@ -35,21 +36,6 @@ def prefetch_git(owner, repo, ref):
     return json.loads(result.stdout.decode("utf-8"))
 
 
-def common_args(parser):
-    parser.add_argument(
-        "--owner",
-        help="Override the repository owner to update from",
-    )
-    parser.add_argument(
-        "--repo",
-        help="Override the repository name to update from",
-    )
-    parser.add_argument(
-        "--ref",
-        help="Override the ref to update from",
-    )
-
-
 def parse_args():
     parser = argparse.ArgumentParser()
     parser.set_defaults(
@@ -67,19 +53,27 @@ def parse_args():
         ref=None,
     )
 
-    lts = subparsers.add_parser(
-        "update-lts",
-        help="Update the LTS linux-surface kernel patch source",
+    release = subparsers.add_parser(
+        "update-release",
+        help="Update the linux-surface kernel patch source for a specific release",
     )
-    lts.set_defaults(func=update_lts)
-    common_args(lts)
-
-    stable = subparsers.add_parser(
-        "update-stable",
-        help="Update the Stable linux-surface kernel patch source"
+    release.set_defaults(func=update_release)
+    release.add_argument(
+        "--owner",
+        help="Override the repository owner to update from",
     )
-    stable.set_defaults(func=update_stable)
-    common_args(stable)
+    release.add_argument(
+        "--repo",
+        help="Override the repository name to update from",
+    )
+    release.add_argument(
+        "--ref",
+        help="Override the ref to update from",
+    )
+    release.add_argument(
+        "release",
+        help="Linux kernel release (e.g. 6.18 or 7.3, etc)",
+    )
 
     reset = subparsers.add_parser(
         "reset",
@@ -139,15 +133,10 @@ def write_metadata(old_value, new_value):
 
 
 def kernel_releases():
-    releases = json.loads(Path("kernels.json").read_text())["versions"]
-
-    ordered = list(sorted(([int(i) for i in r.split(".")], r) for r in releases))
-    lts = ordered[0][1]
-    stable = ordered[-1][1]
-
-    return lts, stable
+    return json.loads(Path("kernels.json").read_text())["versions"]
 
 
+@cache
 def files_in_diff(owner, repo, old_rev, new_rev):
     api_root = f"https://api.github.com/repos/{owner}/{repo}"
     api_url = f"{api_root}/compare/{old_rev}...{new_rev}"
@@ -181,36 +170,46 @@ def revisions_changed(old_meta, new_meta, release):
 
 
 def check_patches_changed(old_metadata, new_metadata):
-    lts_release, stable_release = kernel_releases()
-    if revisions_changed(
-            old_metadata["lts"],
-            new_metadata["lts"],
-            lts_release,
+    release_numbers = set(kernel_releases())
+
+    old_pinned_releases = set(old_metadata.keys()) - {"base"}
+    new_pinned_releases = set(new_metadata.keys()) - {"base"}
+    pinned_releases = old_pinned_releases | new_pinned_releases
+
+    if any(
+            revisions_changed(
+                old_metadata["base"],
+                new_metadata["base"],
+                release,
+            )
+            for release in (release_numbers - pinned_releases)
     ):
         return True
-    if old_metadata["stable"] is None and new_metadata["stable"] is None:
-        return False
-    if old_metadata["stable"] is not None and new_metadata["stable"] is None:
-        return False
-    if old_metadata["stable"] is None and new_metadata["stable"] is not None:
+
+    changed_pinned_releases = old_pinned_releases.intersection(
+        new_pinned_releases)
+
+    if changed_pinned_releases != pinned_releases:
         return True
-    if revisions_changed(
-            old_metadata["stable"],
-            new_metadata["stable"],
-            lts_release,
+
+    if any(
+            revisions_changed(
+                old_metadata[release],
+                new_metadata[release],
+                release,
+            )
+            for release in changed_pinned_releases
     ):
         return True
+
     return False
 
 
 def update_ci(ns, metadata):
     new_metadata = {
-        "lts": update_kernel(ns, metadata["lts"]),
+        version: update_kernel(ns, meta)
+        for version, meta in metadata.items()
     }
-    if metadata["stable"] is not None:
-        new_metadata["stable"] = update_kernel(ns, metadata["stable"])
-    else:
-        new_metadata["stable"] = None
 
     if check_patches_changed(metadata, new_metadata):
         write_metadata(metadata, new_metadata)
@@ -218,40 +217,30 @@ def update_ci(ns, metadata):
         logger.info("Patches have not changed between revisions")
 
 
-def update_lts(ns, metadata):
-    new_metadata = {
-        "lts": update_kernel(ns, metadata["lts"]),
-        "stable": metadata["stable"],
-    }
-    write_metadata(metadata, new_metadata)
+def sort_releases(*releases):
+    _releases = set(releases) - {"base"}
+    return ["base"] + [r[-1] for r in sorted(([int(i) for i in r.split(".")], r) for r in _releases)]
 
 
-def update_stable(ns, metadata):
-    stable_meta = metadata["stable"]
-    if (
-            stable_meta is None and ns.owner is None
-            and ns.repo is None and ns.ref is None
-    ):
-        logger.error(
-            "LTS and Stable are on the same source. "
-            "To change that, pass at least one of "
-            "--owner, --repo or --ref",
-        )
-        exit(1)
-
-    if stable_meta is None:
-        stable_meta = metadata["lts"]
-    new_metadata = {
-        "lts": metadata["lts"],
-        "stable": update_kernel(ns, stable_meta),
-    }
+def update_release(ns, metadata):
+    if ns.release in metadata:
+        new_metadata = {
+            version: update_kernel(ns, meta) if version == ns.release else meta
+            for version, meta in metadata.items()
+        }
+    else:
+        releases = sort_releases(ns.release, *metadata.keys())
+        new_metadata = {
+            version: update_kernel(ns, metadata["base"])
+            if version == ns.release else metadata[version]
+            for version in releases
+        }
     write_metadata(metadata, new_metadata)
 
 
 def update_reset(ns, metadata):
     new_metadata = {
-        "lts": update_kernel(ns, metadata["lts"]),
-        "stable": None,
+        "base": update_kernel(ns, metadata["base"]),
     }
     write_metadata(metadata, new_metadata)
 
