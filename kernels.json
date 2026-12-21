@@ -1,10 +1,12 @@
 {
   "hashes": {
     "6.18.70": "sha256-kiJhgLKuu5KlDnGEL4TZTQMqxbvKOK27n9l13eukwxw=",
-    "7.3.10": "sha256-QtDpenVz83e5jzcraaccTnVRyWlJN5FxNPB21JYQMKE="
+    "7.3.10": "sha256-QtDpenVz83e5jzcraaccTnVRyWlJN5FxNPB21JYQMKE=",
+    "7.4": "sha256-WeSkSScQEgwru7QwiiMBN9QOXDrd/aZW70QxU/AsXbY="
   },
   "versions": [
     "6.18",
-    "7.3"
+    "7.3",
+    "7.4"
   ]
 }

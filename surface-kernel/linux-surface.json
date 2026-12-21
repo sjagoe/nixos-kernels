@@ -19,5 +19,12 @@
     "repo": "linux-surface",
     "rev": "860807685ad0174de11f70d5b47772a8304ed306",
     "hash": "sha256-o/lIKJAfbZST/uKnQnhr+pq7CVixhEkQ9A7ZvFuelD0="
+  },
+  "7.4": {
+    "upstream-fetch-ref": "refs/heads/init-7.4",
+    "owner": "sjagoe",
+    "repo": "linux-surface",
+    "rev": "deb46be1145bb233ac1b39d950f956ea6f2735a5",
+    "hash": "sha256-BHZLkbUm7LpTqBeLKPCS8Nf6tEFoqzLVPqDgji/go+8="
   }
 }
