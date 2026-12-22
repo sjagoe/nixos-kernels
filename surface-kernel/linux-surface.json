@@ -10,7 +10,7 @@
     "upstream-fetch-ref": "refs/heads/init-7.4",
     "owner": "sjagoe",
     "repo": "linux-surface",
-    "rev": "9a0aaa5603f4a99e21d6af19a544ef6b9e8be62f",
-    "hash": "sha256-mkrL/cLdlHckqBnqczwMokGipWzKLw9nDrccSMhZsr4="
+    "rev": "76af8685caf327973a206fd1ecbbebd283b9973a",
+    "hash": "sha256-08jymAdWAe7ZA3ghsHMEyeBcmb58TzuDPGbnz6t8BJE="
   }
 }
