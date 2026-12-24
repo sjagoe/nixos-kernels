@@ -3,6 +3,9 @@
     "7.3.11": "sha256-gROyLUDzuXEoPhNOXGZrOtfzh02cHpu8A1bKP/bPxl4=",
     "7.4": "sha256-WeSkSScQEgwru7QwiiMBN9QOXDrd/aZW70QxU/AsXbY="
   },
+  "lts": [
+    "7.3"
+  ],
   "versions": [
     "7.3",
     "7.4"
