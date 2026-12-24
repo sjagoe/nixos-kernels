@@ -21,7 +21,7 @@ description() {
     if [[ "${kernel}" =~ surface ]]; then
         echo "Linux v$version with surface-linux patches applied"
     else
-        if [[ "$version" =~ ^6\.18\. ]]; then
+        if [[ "$version" =~ ^7\.3\. ]]; then
             echo "Linux LTS v$version"
         else
             echo "Linux stable v$version"
