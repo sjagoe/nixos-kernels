@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-cat < .github/README.header.md
+replacement="$(jq -er .nodes.nixpkgs.original.ref < flake.lock)"
+cat < .github/README.header.md | sed "s/UPSTREAM/$replacement/g"
 cat <<'EOF'
 
 ## Included kernels
