@@ -15,13 +15,23 @@ packages="$(nix eval --json .#packages)"
 
 mapfile -t archs < <(echo "$packages" | jq -er '. | keys | .[]')
 
+is_lts() {
+    local version="$1"
+    local release=
+    release="$(cut -d '.' -f 1 <<< "$version")"."$(cut -d '.' -f 2 <<< "$version")"
+    if ! jq -er --arg release "$release" '.lts | contains([$release])' < kernels.json >/dev/null; then
+        return 1
+    fi
+    return 0
+}
+
 description() {
     kernel="$1"
     version="$2"
     if [[ "${kernel}" =~ surface ]]; then
         echo "Linux v$version with surface-linux patches applied"
     else
-        if [[ "$version" =~ ^6\.18\. ]]; then
+        if is_lts "$version"; then
             echo "Linux LTS v$version"
         else
             echo "Linux stable v$version"

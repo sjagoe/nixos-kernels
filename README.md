@@ -54,9 +54,9 @@ This project provides the following kernels:
 
 | description | version | arch | package name |
 |-------------|---------|------|--------------|
-| Linux stable v7.3.10 | `7.3.10` | `aarch64-linux` | `linux_7_3` |
+| Linux LTS v7.3.10 | `7.3.10` | `aarch64-linux` | `linux_7_3` |
 | Linux stable v7.4 | `7.4` | `aarch64-linux` | `linux_7_4` |
 | Linux v7.3.11 with surface-linux patches applied | `7.3.11` | `x86_64-linux` | `linux-surface_7_3` |
 | Linux v7.4 with surface-linux patches applied | `7.4` | `x86_64-linux` | `linux-surface_7_4` |
-| Linux stable v7.3.10 | `7.3.10` | `x86_64-linux` | `linux_7_3` |
+| Linux LTS v7.3.10 | `7.3.10` | `x86_64-linux` | `linux_7_3` |
 | Linux stable v7.4 | `7.4` | `x86_64-linux` | `linux_7_4` |
