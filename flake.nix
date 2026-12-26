@@ -162,6 +162,6 @@
                 (builtins.attrNames pkgs))
             (lib.mapAttrsToList
               (arch: pkgs: { runs-on = runner-label arch; inherit arch pkgs; })
-              packages));
+              surfacePackages));
       };
 }
